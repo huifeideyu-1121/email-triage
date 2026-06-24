@@ -12,6 +12,36 @@ Fetch mail from multiple mailboxes, classify it, write a Markdown digest, option
 Config in `config.json` (accounts, servers, optional proxy, digest dir, auto_mark_read).
 Add/remove a mailbox by editing config only — never touch the script.
 
+## First run / onboarding (when config.json is missing or has no real accounts)
+
+If `config.json` doesn't exist (only `config.example.json`), or its `accounts` are still placeholders,
+**walk the user through setup conversationally** instead of erroring:
+
+1. Ask **which mailboxes** they want to connect (just the email addresses).
+2. For each, fill in the IMAP/SMTP servers — auto-detect from the domain using the table below;
+   ask only if the domain is unknown.
+3. Tell the user how to get an **app password / authorization code** for each provider (see table),
+   and give them the exact Keychain command to run (in their own Terminal, not via the agent):
+   ```bash
+   security add-generic-password -s "email-imap" -a "their@email.com" -U -w
+   ```
+4. Write `config.json` (copy from `config.example.json`, fill `accounts` + `digest_dir`).
+5. Run `python3 scripts/mailbox.py healthcheck` to confirm every account logs in.
+6. Offer to set up the daily schedule (see README → launchd).
+
+**Common provider servers** (IMAP / SMTP, both SSL — 993 / 465):
+
+| Provider | IMAP | SMTP | App password |
+|---|---|---|---|
+| Gmail / Google Workspace | imap.gmail.com | smtp.gmail.com | Enable 2-Step Verification → App Passwords |
+| Outlook / Hotmail / Office365 | outlook.office365.com | smtp.office365.com | Microsoft account → App passwords |
+| Yahoo | imap.mail.yahoo.com | smtp.mail.yahoo.com | Account security → Generate app password |
+| iCloud | imap.mail.me.com | smtp.mail.me.com | appleid.apple.com → App-Specific Passwords |
+| Zoho | imap.zoho.com | smtp.zoho.com | Security → App Passwords |
+| QQ | imap.qq.com | smtp.qq.com | Settings → enable IMAP → SMS authorization code |
+| NetEase 163 / 126 | imap.163.com / imap.126.com | smtp.163.com / smtp.126.com | Settings → enable IMAP → authorization code |
+| Custom domain | ask the host (often Zoho / Google Workspace / cPanel) | — | per host |
+
 ## Standard flow: produce a digest
 
 **1 · Fetch** (read-only; does not change read state)
