@@ -39,6 +39,7 @@
 git clone https://github.com/huifeideyu-1121/email-triage.git ~/Projects/email-triage
 
 # 让 Claude Code（和 Codex）能发现它：
+mkdir -p ~/.claude/skills ~/.agents/skills
 ln -s ~/Projects/email-triage ~/.claude/skills/email-triage
 ln -s ~/Projects/email-triage ~/.agents/skills/email-triage   # Codex（可选）
 ```

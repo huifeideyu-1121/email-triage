@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""邮件整理 skill 核心引擎：多账号 IMAP 抓取未读 / 标记已读 / 连通性体检。
+"""Email triage engine: multi-account IMAP fetch / mark-read / health check / SMTP send.
 
-纯 I/O，分类与日报由调用方(AI)完成。所有连接走 Clash SOCKS 代理 + 远程 DNS
-（本机是 fake-ip/TUN 模式，本地解析外网域名会失败，必须把域名交给代理解析）。
+I/O only — the AI does classification and writes the digest. If `proxy` is set in config,
+all connections go through a SOCKS proxy with remote DNS (so it works even when local DNS
+can't resolve the mail hosts, e.g. behind a firewall). Without `proxy`, connects directly.
 
-凭据存 macOS Keychain：service=email-imap，account=邮箱地址。
-用法：
+Credentials live in the macOS Keychain: service = config.keychain_service, account = email.
+Usage:
   python3 mailbox.py healthcheck [--account a@b.com ...]
-  python3 mailbox.py fetch       [--account ...] [--snippet-len 300]   # 输出 JSON + 存 state
-  python3 mailbox.py mark-read                                         # 标记上次 fetch 的 UID 为已读
+  python3 mailbox.py fetch       [--account ...] [--since-hours N] [--snippet-len 300]
+  python3 mailbox.py mark-read
+  python3 mailbox.py smtp-test   [--account ...]
+  python3 mailbox.py send --spec reply.json
 """
 import imaplib, subprocess, socket, json, re, os, argparse, datetime
 from email import message_from_bytes
