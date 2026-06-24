@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy this file to config.json and fill in YOUR accounts. Passwords are NOT stored here — keep them in the macOS Keychain (see README). config.json is gitignored.",
+  "proxy": null,
+  "_proxy_example": { "host": "127.0.0.1", "port": 7890 },
+  "timeout": 45,
+  "keychain_service": "email-imap",
+  "digest_dir": "~/email-digests",
+  "auto_mark_read": true,
+  "accounts": [
+    { "email": "you@gmail.com",       "imap": "imap.gmail.com", "smtp": "smtp.gmail.com", "note": "Gmail: enable 2-Step Verification, then create an App Password" },
+    { "email": "you@yourdomain.com",  "imap": "imap.zoho.com",  "smtp": "smtp.zoho.com",  "note": "Custom domain on Zoho: generate an app-specific password" }
+  ]
+}

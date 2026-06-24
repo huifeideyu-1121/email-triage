@@ -1,0 +1,16 @@
+# Your real config (contains your email addresses) — never commit
+config.json
+
+# Runtime state: fetched mail content, UID cache, logs
+state/
+*.log
+
+# Your real launchd plist (contains absolute paths/username)
+launchd/*.local.plist
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
